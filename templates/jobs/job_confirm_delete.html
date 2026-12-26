@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Delete job | Launchpad{% endblock %}
+
+{% block content %}
+<main class="container page">
+  <section class="apply">
+    <h1>Delete this job?</h1>
+    <p>This removes <strong>{{ job.title }}</strong> and its applications.</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit">Yes, delete</button>
+    </form>
+    <p><a href="{{ job.get_absolute_url }}">Cancel</a></p>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}{% if is_edit %}Edit job{% else %}New job{% endif %} | Launchpad{% endblock %}
+
+{% block content %}
+<main class="container page">
+  <section class="apply">
+    <h1>{% if is_edit %}Edit job{% else %}New job{% endif %}</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">{% if is_edit %}Save{% else %}Publish{% endif %}</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

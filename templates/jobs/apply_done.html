@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Application saved | Launchpad{% endblock %}
+
+{% block content %}
+<main class="container page">
+  <h1>Application saved</h1>
+  <p>Your note for <strong>{{ job.title }}</strong> is in the database. No email was sent.</p>
+  <p><a href="{{ job.get_absolute_url }}">Back to the job</a></p>
+</main>
+{% endblock %}

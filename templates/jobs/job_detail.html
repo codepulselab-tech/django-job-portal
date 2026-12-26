@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{{ job.title }} | Launchpad{% endblock %}
+
+{% block content %}
+<main class="container page">
+  <article class="detail">
+    <p class="meta">{{ job.get_job_type_display }} · {{ job.get_tag_display }}</p>
+    <h1>{{ job.title }}</h1>
+    <p>{{ job.company }} — {{ job.location }}</p>
+    {{ job.description|linebreaks }}
+
+    {% if user == job.owner %}
+      <p>
+        <a href="{% url 'jobs:job_update' job.pk %}">Edit</a>
+        ·
+        <a href="{% url 'jobs:job_delete' job.pk %}">Delete</a>
+      </p>
+    {% endif %}
+  </article>
+
+  <section class="apply">
+    <h2>Apply</h2>
+    <p>Your note is stored on this site. Nobody gets an email.</p>
+    <form method="post" action="{% url 'jobs:job_apply' job.pk %}">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <label for="id_name">Name</label>
+      {{ form.name }}
+      {{ form.name.errors }}
+      <label for="id_email">Email</label>
+      {{ form.email }}
+      {{ form.email.errors }}
+      <label for="id_note">Note</label>
+      {{ form.note }}
+      {{ form.note.errors }}
+      <button type="submit">Submit application</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

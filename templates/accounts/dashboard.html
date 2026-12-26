@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Launchpad{% endblock %}
+
+{% block content %}
+<main class="container page">
+  <h1>Dashboard</h1>
+  <p>Hello, {{ user.username }}.</p>
+  <p><a class="btn" href="{% url 'jobs:job_create' %}">Post a job</a></p>
+
+  {% if jobs %}
+    <div class="card-grid">
+      {% for job in jobs %}
+        <article class="card">
+          <p class="meta">{{ job.applications.count }} application{{ job.applications.count|pluralize }}</p>
+          <h2><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h2>
+          <p>{{ job.company }}</p>
+          <p>
+            <a href="{% url 'jobs:job_update' job.pk %}">Edit</a>
+            ·
+            <a href="{% url 'jobs:job_delete' job.pk %}">Delete</a>
+          </p>
+          {% if job.applications.all %}
+            <ul class="apps">
+              {% for app in job.applications.all %}
+                <li>{{ app.name }} — {{ app.email }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>You have not posted a job yet.</p>
+  {% endif %}
+</main>
+{% endblock %}

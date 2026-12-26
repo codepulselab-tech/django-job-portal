@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Jobs | Launchpad{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">Junior-friendly roles</p>
+    <h1>Find a first seat on a real team.</h1>
+    <p>Sample listings for a teaching demo. Apply saves to the database. No email is sent.</p>
+  </div>
+</section>
+
+<main class="container page">
+  <p class="filters">
+    <a href="{% url 'jobs:job_list' %}">All</a>
+    {% for value, label in job_types %}
+      · <a href="?type={{ value }}{% if active_tag %}&tag={{ active_tag }}{% endif %}">{{ label }}</a>
+    {% endfor %}
+    <br>
+    {% for value, label in tags %}
+      <a href="?tag={{ value }}{% if active_type %}&type={{ active_type }}{% endif %}">{{ label }}</a>
+      {% if not forloop.last %}·{% endif %}
+    {% endfor %}
+  </p>
+
+  {% if jobs %}
+    <div class="card-grid">
+      {% for job in jobs %}
+        <article class="card">
+          <p class="meta">{{ job.get_job_type_display }} · {{ job.get_tag_display }}</p>
+          <h2><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h2>
+          <p>{{ job.company }} — {{ job.location }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No jobs match this filter.</p>
+  {% endif %}
+</main>
+{% endblock %}
